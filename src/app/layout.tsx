@@ -30,20 +30,14 @@ const geistMono = Geist_Mono({
 });
 
 /**
- * Тема применяется до первой отрисовки.
+ * Класс js ставится до первой отрисовки.
  *
- * Скрипт намеренно крошечный и синхронный: он выполняется до того, как браузер
- * покажет разметку, поэтому пользователь не видит «вспышку» другой темы.
- * Это единственное место, где инлайн-скрипт оправдан.
- *
- * Светлая тема — основная: страница задумана как лист спецификации.
- * Тёмная включается кнопкой и запоминается в localStorage.
- *
- * Здесь же на <html> ставится класс js. На него завязано скрытие блоков
- * до появления при прокрутке: без JavaScript класс не появится, и содержимое
- * останется видимым, а не пропадёт.
+ * На него завязаны заставка и входная анимация: без JavaScript класс
+ * не появится, загрузчик скроется сам средствами CSS, а текст первого
+ * экрана останется видимым. Тема у сайта одна — тёмная, поэтому её
+ * выбор здесь больше не хранится и не применяется.
  */
-const themeScript = `(function(){try{document.documentElement.classList.add("js");var stored=localStorage.getItem("theme");if(stored==="dark"){document.documentElement.classList.add("dark")}}catch(error){}})();`;
+const jsScript = `(function(){try{document.documentElement.classList.add("js")}catch(error){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -66,11 +60,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}
+      className={`dark ${dmSans.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body className="flex min-h-full flex-col">
         <PageLoader />

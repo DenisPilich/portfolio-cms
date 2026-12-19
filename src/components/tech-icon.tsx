@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import type { IconType } from "react-icons";
 import {
   SiCss,
@@ -116,9 +117,9 @@ export function TechIcon({
   name: string;
   className?: string;
 }) {
-  const Icon = findTechIcon(name);
+  const icon = findTechIcon(name);
 
-  if (!Icon) {
+  if (!icon) {
     return (
       <span
         title={name}
@@ -130,5 +131,8 @@ export function TechIcon({
     );
   }
 
-  return <Icon className={className} aria-hidden title={name} />;
+  // createElement вместо <Icon />: линтер справедливо ругается на переменную
+  // с заглавной буквы, полученную внутри рендера, — React может принять её
+  // за новый тип компонента при каждом вызове.
+  return createElement(icon, { className, "aria-hidden": true, title: name });
 }

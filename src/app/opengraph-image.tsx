@@ -25,27 +25,50 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#101319",
-          color: "#f2f4f8",
-          padding: 80,
+          background: "#0c1314",
+          color: "#edf0e7",
+          padding: 72,
           fontFamily: "Inter",
         }}
       >
-        <div style={{ fontSize: 28, color: "#8fa0ff", letterSpacing: 2 }}>
-          {siteConfig.role}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            fontSize: 26,
+            color: "#86a4ff",
+          }}
+        >
+          <span>{siteConfig.name}</span>
+          <span>{siteConfig.role}</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          <div style={{ fontSize: 88, fontWeight: 700, lineHeight: 1.1 }}>
-            {siteConfig.name}
-          </div>
-          <div style={{ fontSize: 32, color: "#9aa4b8", lineHeight: 1.4 }}>
-            {siteConfig.description}
-          </div>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            fontSize: 92,
+            fontWeight: 700,
+            lineHeight: 1.02,
+            letterSpacing: "-2px",
+          }}
+        >
+          <span>From first sketch</span>
+          <span>to shipped.</span>
         </div>
 
-        <div style={{ fontSize: 26, color: "#6b7488" }}>
-          {siteConfig.url.replace(/^https?:\/\//, "")}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            fontSize: 24,
+            color: "#9baba4",
+          }}
+        >
+          <span>{siteConfig.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+          <span>Interface, server, data, delivery</span>
         </div>
       </div>
     ),

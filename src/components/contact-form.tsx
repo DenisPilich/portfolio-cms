@@ -25,8 +25,8 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-6">
-        <p className="font-medium text-emerald-600 dark:text-emerald-400">
+      <div className="border border-emerald-400/40 bg-emerald-400/10 p-6">
+        <p className="font-medium text-emerald-300">
           Message sent
         </p>
         <p className="mt-2 text-sm text-muted-foreground">{state.message}</p>
@@ -88,7 +88,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+        className="border border-primary bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background disabled:opacity-60"
       >
         {isPending ? "Sending..." : "Send message"}
       </button>

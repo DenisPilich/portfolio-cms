@@ -10,7 +10,7 @@ import type {
  */
 
 const fieldClassName =
-  "w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground transition-colors outline-none placeholder:text-muted-foreground/60 focus:border-primary disabled:opacity-60";
+  "w-full rounded-none border border-foreground/25 bg-background/50 px-3 py-2.5 text-sm text-foreground transition-colors placeholder:text-muted-foreground/55 focus:border-primary disabled:opacity-60";
 
 export function Label({
   htmlFor,
@@ -75,7 +75,7 @@ export function Checkbox({
         name={name}
         type="checkbox"
         defaultChecked={defaultChecked}
-        className="size-4 rounded border-border accent-[var(--color-primary)]"
+        className="size-4 border-border accent-[var(--color-primary)]"
       />
       <label htmlFor={id} className="text-sm">
         {label}
@@ -114,8 +114,8 @@ export function FormMessage({
       role={status === "error" ? "alert" : "status"}
       className={
         status === "error"
-          ? "rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-500"
-          : "rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-600 dark:text-emerald-400"
+          ? "border border-red-400/40 bg-red-400/10 px-3 py-2 text-sm text-red-300"
+          : "border border-emerald-400/40 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-300"
       }
     >
       {message}

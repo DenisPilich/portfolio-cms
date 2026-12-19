@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { siteConfig } from "@/lib/site";
 
 /**
  * Заставка при первой загрузке сайта.
@@ -67,12 +68,12 @@ export function PageLoader() {
       className="fixed inset-0 z-100 flex items-center justify-center bg-background"
     >
       <div className="flex flex-col items-center gap-5">
-        <span className="animate-pulse font-mono text-3xl font-semibold text-primary">
-          &lt;\&gt;
+        <span className="font-display text-4xl leading-none">
+          {siteConfig.name}
         </span>
 
-        <span className="block h-0.5 w-32 overflow-hidden rounded-full bg-muted">
-          <span className="block h-full w-1/3 animate-loader-bar rounded-full bg-primary" />
+        <span className="block h-px w-40 overflow-hidden bg-border">
+          <span className="block h-full w-1/3 animate-loader-bar bg-primary" />
         </span>
       </div>
     </div>

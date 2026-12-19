@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatMonthYear } from "@/lib/format";
+import { keepTitleWordsTogether } from "@/lib/text";
 import type { Project } from "@/generated/prisma/client";
 
 /**
@@ -16,19 +17,10 @@ import type { Project } from "@/generated/prisma/client";
  * инженерной записи. Единственное движение — отклик на наведение
  * или фокус: картинка мягко приближается, название подкрашивается.
  */
-function ProjectRow({ project, index }: { project: Project; index: number }) {
+export function ProjectRow({ project, index }: { project: Project; index: number }) {
   const href = `/projects/${project.slug}`;
   const stack = Array.from(new Set(project.techStack));
-
-  /*
-   * В заголовке обычный дефис даёт перенос прямо внутри слова:
-   * «Plumbing e-» / «commerce store». Неразрывный дефис (U+2011)
-   * держит слово целиком, а неразрывный пробел перед тире не позволяет
-   * тире начать новую строку. Текст в базе при этом не меняется.
-   */
-  const displayTitle = project.title
-    .replaceAll("-", "\u2011")
-    .replaceAll(" — ", "\u00A0— ");
+  const displayTitle = keepTitleWordsTogether(project.title);
 
   return (
     <li className="group border-t border-foreground/20">

@@ -21,7 +21,7 @@ function MenuPanel() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-label={open ? "Close menu" : "Open menu"}
-        className="inline-flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="inline-flex size-9 items-center justify-center border border-foreground/25 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
         {open ? (
           <X className="size-4" aria-hidden />
@@ -31,13 +31,13 @@ function MenuPanel() {
       </button>
 
       {open && (
-        <nav className="absolute inset-x-0 top-16 border-b border-border bg-background px-6 py-3 shadow-sm">
+        <nav className="absolute inset-x-0 top-16 border-b border-foreground/20 bg-background px-6 py-3">
           <ul className="flex flex-col">
             {siteConfig.nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="block px-3 py-2.5 text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
                 >
                   {item.label}
                 </Link>

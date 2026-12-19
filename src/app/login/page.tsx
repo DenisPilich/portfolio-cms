@@ -16,27 +16,31 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-sm flex-col justify-center px-6 py-24">
-      <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Admin area for managing the site content.
-      </p>
+    <div className="mx-auto flex w-full max-w-6xl px-6 py-16 sm:px-10 sm:py-24">
+      <div className="w-full max-w-sm">
+        <h1 className="font-display text-5xl leading-none tracking-[-0.03em]">
+          Sign in.
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground">
+          Admin area for managing the site content.
+        </p>
 
-      <div className="mt-8">
-        <LoginForm />
-      </div>
+        <div className="mt-8">
+          <LoginForm />
+        </div>
 
       {/*
         Подсказка с демо-доступом нужна только при локальном запуске.
         В продакшене она превратилась бы в готовую инструкцию для того,
         кто захочет войти в админку, поэтому там не показывается вовсе.
       */}
-      {process.env.NODE_ENV === "development" && (
-        <p className="mt-6 rounded-md border border-dashed border-border p-3 text-xs text-muted-foreground">
-          Demo access: <span className="font-mono">admin@example.com</span> /{" "}
-          <span className="font-mono">admin12345</span>
-        </p>
-      )}
+        {process.env.NODE_ENV === "development" && (
+          <p className="mt-6 border border-dashed border-foreground/25 p-3 text-xs text-muted-foreground">
+            Demo access: <span className="font-mono">admin@example.com</span> /{" "}
+            <span className="font-mono">admin12345</span>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

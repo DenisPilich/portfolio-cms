@@ -7,45 +7,18 @@
 @plugin "@tailwindcss/typography";
 
 /*
- * Тёмная тема переключается классом .dark на <html>, а не толькоmedia-запросом
- * prefers-color-scheme. Так пользователь может выбрать тему вручную.
- * Директива @custom-variant объясняет Tailwind, что вариант `dark:`
- * должен срабатывать на элементе с классом .dark и на его потомках.
+ * Вариант `dark:` нужен отдельным утилитам (например, цветам статусов).
+ * Класс dark постоянно стоит на <html>; отдельной светлой темы у сайта нет.
  */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Палитра новой главной: прохладная бумага, почти чёрные чернила,
- * кобальт для действий и ссылок, янтарь для акцентов.
- *
- * Светлая тема — основная: страница читается как лист спецификации.
- * Тёмная повторяет ту же систему ролей, меняя светлоту, а не оттенки:
- * кобальт на тёмном фоне становится светлее, иначе он теряет контраст.
+ * Build Sheet — одна тёмная тема: глубокий сине-зелёный фон, светлые
+ * чернила, светлый кобальт для действий и ссылок, янтарь для акцентов.
+ * Светлая тема удалена вместе с переключателем: выбранный вариант —
+ * именно тёмный, и он не зависит от системных настроек.
  */
 :root {
-  --background: #f1f2ec;
-  --foreground: #101819;
-
-  --card: #fbfcf8;
-  --card-foreground: var(--foreground);
-
-  --muted: #e3e7df;
-  --muted-foreground: #56635f;
-
-  --border: #c8d0c7;
-
-  --primary: #1d45e5;
-  --primary-foreground: #f7f8f1;
-
-  --accent: #f4c453;
-}
-
-/*
- * Тёмная тема: глубокий сине-зелёный фон вместо нейтрального чёрного.
- * Один и тот же янтарь работает в обеих темах; кобальт светлеет, чтобы
- * сохранить контраст с фоном.
- */
-.dark {
   --background: #0c1314;
   --foreground: #edf0e7;
 
@@ -61,6 +34,8 @@
   --primary-foreground: #0a1112;
 
   --accent: #f4c453;
+
+  color-scheme: dark;
 }
 
 /*
@@ -86,19 +61,12 @@
 }
 
 /*
- * Анимации объявлены в @theme, поэтому Tailwind сам создаёт утилиты
- * animate-fade-in-up, animate-float и animate-scroll-binary. Держать их
- * здесь, а не в компонентах, удобнее: задержку задаёт вызывающий код
- * через animation-delay, а кривая движения описана в одном месте.
+ * Анимации, которые Tailwind подключает как утилиты: появление страницы
+ * и полоска загрузчика. Входная анимация слов описана ниже обычным
+ * правилом @keyframes.
  */
 @theme {
-  --animate-fade-in-up: fade-in-up 0.6s ease-out both;
   --animate-page-in: page-in 0.4s ease-out both;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-scroll-binary: scroll-binary 20s linear infinite;
-  --animate-spin-slow: spin-slow 45s linear infinite;
-  --animate-spin-reverse: spin-reverse 45s linear infinite;
-  --animate-pulse-soft: pulse-soft 5s ease-in-out infinite;
   --animate-loader-bar: loader-bar 1.2s ease-in-out infinite;
 
   @keyframes loader-bar {
@@ -107,17 +75,6 @@
     }
     100% {
       transform: translateX(310%);
-    }
-  }
-
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(16px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
     }
   }
 
@@ -141,77 +98,22 @@
     }
   }
 
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  /*
-   * Пульсация меняет только прозрачность. Масштаб здесь использовать нельзя:
-   * иконка центрируется сдвигом translate(-50%, -50%), и любая анимация,
-   * переписывающая transform, сбивает её с окружности. Прозрачность
-   * на геометрию не влияет вовсе.
-   */
-  @keyframes pulse-soft {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.72;
-    }
-  }
-
-  @keyframes spin-slow {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  /*
-   * Обратное вращение той же длительности.
-   *
-   * Иконки едут по орбите вместе с кольцом, но логотипы должны оставаться
-   * ровными: без компенсации React повернулся бы вверх ногами на полпути.
-   * Одинаковое время и линейная функция обязательны — при любой разнице
-   * иконки начнут заметно отставать и «кивать».
-   */
-  @keyframes spin-reverse {
-    to {
-      transform: rotate(-360deg);
-    }
-  }
-
-  @keyframes scroll-binary {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 /*
- * Появление блоков при прокрутке.
- *
- * Скрываем блоки только тогда, когда документ помечен классом js: его ставит
- * крошечный скрипт в layout. Без JavaScript класс не появится, и содержимое
- * останется видимым — иначе страница была бы пустой для тех, у кого скрипты
- * отключены.
+ * Входная анимация слов и плашек первого экрана.
+ * Запускается, когда загрузчик ставит на <html> класс page-ready;
+ * задержки слов приходят из inline-стилей.
  */
-html.js [data-reveal="false"] {
-  opacity: 0;
-  transform: translateY(24px);
-}
-
-html.js [data-reveal="true"] {
-  animation: fade-in-up 0.7s ease-out both;
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /*
@@ -248,7 +150,7 @@ html:not(.js) [data-page-loader] {
  * Точки — единственный «фон» страницы: они отсылают к чертежу
  * и исчезают по маске к краям, чтобы не спорить с текстом.
  * Класс висит только на hero-секции, поэтому остальные страницы
- * и секции остаются на чистой бумаге.
+ * и секции остаются на ровном тёмном фоне.
  */
 .home-grid {
   background-image: radial-gradient(

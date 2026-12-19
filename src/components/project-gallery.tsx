@@ -70,30 +70,30 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
 
   return (
     <>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((image, index) => (
           <li key={`${image.url}-${index}`}>
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
               aria-label={`Open image ${index + 1} of ${images.length} in full size`}
-              className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-muted"
+              className="group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden border border-foreground/15 bg-muted focus-visible:outline-offset-4"
             >
               <Image
                 src={image.url}
                 alt={image.alt}
                 fill
                 sizes="(max-width: 640px) 100vw, 360px"
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
               />
 
-              <span className="absolute right-2 bottom-2 flex size-8 items-center justify-center rounded-md bg-background/80 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+              <span className="absolute right-2 bottom-2 flex size-8 items-center justify-center border border-foreground/20 bg-background/90 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 <Maximize2 className="size-4" aria-hidden />
               </span>
             </button>
 
             {image.alt && (
-              <p className="mt-2 text-xs text-pretty text-muted-foreground">
+              <p className="mt-2 text-sm text-pretty text-muted-foreground">
                 {image.alt}
               </p>
             )}
@@ -114,13 +114,13 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
             aria-modal="true"
             aria-label={current.alt}
             onClick={close}
-            className="fixed inset-0 z-100 flex flex-col items-center justify-center gap-4 bg-background/95 p-4"
+            className="fixed inset-0 z-100 flex flex-col items-center justify-center gap-4 bg-background/95 p-4 backdrop-blur-sm"
           >
             <button
               type="button"
               onClick={close}
               aria-label="Close the preview"
-              className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center rounded-md border border-border bg-background"
+              className="absolute top-4 right-4 z-10 flex size-10 items-center justify-center border border-foreground/25 bg-background text-foreground transition-colors hover:bg-foreground hover:text-background"
             >
               <X className="size-5" aria-hidden />
             </button>
@@ -136,7 +136,7 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
                     showPrevious();
                   }}
                   aria-label="Previous image"
-                  className="absolute left-4 z-10 flex size-10 items-center justify-center rounded-md border border-border bg-background"
+                  className="absolute left-4 z-10 flex size-10 items-center justify-center border border-foreground/25 bg-background text-foreground transition-colors hover:bg-foreground hover:text-background"
                 >
                   <ChevronLeft className="size-5" aria-hidden />
                 </button>
@@ -148,7 +148,7 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
                     showNext();
                   }}
                   aria-label="Next image"
-                  className="absolute right-4 z-10 flex size-10 items-center justify-center rounded-md border border-border bg-background"
+                  className="absolute right-4 z-10 flex size-10 items-center justify-center border border-foreground/25 bg-background text-foreground transition-colors hover:bg-foreground hover:text-background"
                 >
                   <ChevronRight className="size-5" aria-hidden />
                 </button>
@@ -170,10 +170,10 @@ export function ProjectGallery({ images }: { images: GalleryImage[] }) {
               />
             </div>
 
-            <p className="text-center text-xs text-muted-foreground">
+            <p className="text-center text-sm text-muted-foreground">
               {current.alt}
               {images.length > 1 && (
-                <span className="ml-2 font-mono">
+                <span className="ml-2 tabular-nums">
                   {(openIndex ?? 0) + 1} / {images.length}
                 </span>
               )}

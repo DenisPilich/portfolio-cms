@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Code2, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Markdown } from "@/components/markdown";
 import { ProjectGallery } from "@/components/project-gallery";
 import { formatDate, toIsoDate } from "@/lib/format";
+import { keepTitleWordsTogether } from "@/lib/text";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/queries";
 
 /**
@@ -33,6 +35,13 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Страница проекта в том же языке, что и главная.
+ *
+ * Крупный заголовок-антиква, линейка с датой и ссылками, затем обложка
+ * во всю ширину и текст в колонке для чтения. Справа от текста — короткая
+ * «спецификация»: стек, набранный обычными словами, без чипов.
+ */
 export default async function ProjectPage({
   params,
 }: PageProps<"/projects/[slug]">) {
@@ -47,25 +56,23 @@ export default async function ProjectPage({
     notFound();
   }
 
+  const stack = Array.from(new Set(project.techStack));
+  const displayTitle = keepTitleWordsTogether(project.title);
+
   return (
-    <article className="mx-auto w-full max-w-3xl px-6 py-16">
-      <Link
-        href="/projects"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" aria-hidden />
-        All projects
-      </Link>
+    <article className="mx-auto w-full max-w-6xl px-6 pb-20 sm:px-10 sm:pb-28">
+      <div className="pt-8 sm:pt-10">
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          All projects
+        </Link>
+      </div>
 
-      <header className="mt-8">
-        <h1 className="text-3xl font-semibold tracking-tight text-balance">
-          {project.title}
-        </h1>
-        <p className="mt-4 text-lg text-pretty text-muted-foreground">
-          {project.summary}
-        </p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+      <header className="mt-6 border-b border-foreground/20 pb-10 sm:mt-8 sm:pb-12">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
           <time dateTime={toIsoDate(project.publishedAt)}>
             {formatDate(project.publishedAt)}
           </time>
@@ -75,9 +82,8 @@ export default async function ProjectPage({
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+              className="underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
             >
-              <Code2 className="size-4" aria-hidden />
               Source code
             </a>
           )}
@@ -87,36 +93,68 @@ export default async function ProjectPage({
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+              className="underline decoration-foreground/30 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
             >
-              <ExternalLink className="size-4" aria-hidden />
-              Open the site
+              Live demo
             </a>
           )}
         </div>
 
-        {project.techStack.length > 0 && (
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {project.techStack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full border border-border px-3 py-1 font-mono text-xs text-muted-foreground"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        )}
+        <h1 className="mt-4 max-w-5xl font-display text-[clamp(2.9rem,6.5vw,6rem)] leading-[0.9] tracking-[-0.03em] text-balance">
+          {displayTitle}
+        </h1>
+
+        <p className="mt-7 max-w-[60ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          {project.summary}
+        </p>
       </header>
 
-      <div className="mt-10">
-        <Markdown>{project.content}</Markdown>
+      {project.coverImage && (
+        <div className="mt-8 border border-foreground/15 bg-muted sm:mt-10">
+          <div className="relative aspect-[16/9] overflow-hidden">
+            <Image
+              src={project.coverImage}
+              alt={`Screenshot of ${project.title}`}
+              fill
+              priority
+              sizes="(min-width: 1280px) 1160px, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
+        </div>
+      )}
+
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-8">
+          <Markdown>{project.content}</Markdown>
+        </div>
+
+        <aside className="lg:col-span-4">
+          <div className="border-t border-foreground/20 pt-5 lg:sticky lg:top-24">
+            {stack.length > 0 && (
+              <div>
+                <h2 className="text-sm font-semibold">Tech stack</h2>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm leading-relaxed text-muted-foreground">
+                  {stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <p className="mt-8 max-w-[32ch] text-sm leading-relaxed text-muted-foreground">
+              Built end to end: interface, server, data and delivery.
+            </p>
+          </div>
+        </aside>
       </div>
 
       {project.images.length > 0 && (
-        <section className="mt-14 border-t border-border pt-10">
-          <h2 className="text-xl font-semibold tracking-tight">Gallery</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+        <section className="mt-16 border-t border-foreground/20 pt-10 sm:mt-20">
+          <h2 className="font-display text-4xl leading-none tracking-[-0.02em] sm:text-5xl">
+            Gallery
+          </h2>
+          <p className="mt-4 max-w-[50ch] text-base leading-relaxed text-muted-foreground">
             {project.images.length === 1
               ? "One more look at the project"
               : `${project.images.length} more looks at the project`}{" "}
