@@ -1,14 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Fraunces, Geist_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PageLoader } from "@/components/page-loader";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin", "cyrillic"],
+/*
+ * Fraunces — дисплейная антиква с мягкими засечками: ею набраны заголовки,
+ * названия проектов и крупные слова в навыках. DM Sans — спокойный
+ * геометрический гротеск для основного текста и интерфейса. Пара выбрана
+ * намеренно: у первой есть характер, вторая не спорит с ней.
+ */
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -23,15 +36,14 @@ const geistMono = Geist_Mono({
  * покажет разметку, поэтому пользователь не видит «вспышку» другой темы.
  * Это единственное место, где инлайн-скрипт оправдан.
  *
- * Тёмная тема — основная, как на референсе: сайт задуман тёмным, и системная
- * настройка его не переопределяет. Светлая включается кнопкой и запоминается
- * в localStorage: она применяется только при явном выборе.
+ * Светлая тема — основная: страница задумана как лист спецификации.
+ * Тёмная включается кнопкой и запоминается в localStorage.
  *
  * Здесь же на <html> ставится класс js. На него завязано скрытие блоков
  * до появления при прокрутке: без JavaScript класс не появится, и содержимое
  * останется видимым, а не пропадёт.
  */
-const themeScript = `(function(){try{document.documentElement.classList.add("js");var stored=localStorage.getItem("theme");if(stored!=="light"){document.documentElement.classList.add("dark")}}catch(error){}})();`;
+const themeScript = `(function(){try{document.documentElement.classList.add("js");var stored=localStorage.getItem("theme");if(stored==="dark"){document.documentElement.classList.add("dark")}}catch(error){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,7 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${fraunces.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

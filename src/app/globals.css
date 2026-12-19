@@ -15,49 +15,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Все цвета описаны в oklch — это современное цветовое пространство,
- * которое Tailwind v4 использует по умолчанию. Переменные объявляются
- * один раз для светлой темы и переопределяются внутри .dark.
+ * Палитра новой главной: прохладная бумага, почти чёрные чернила,
+ * кобальт для действий и ссылок, янтарь для акцентов.
+ *
+ * Светлая тема — основная: страница читается как лист спецификации.
+ * Тёмная повторяет ту же систему ролей, меняя светлоту, а не оттенки:
+ * кобальт на тёмном фоне становится светлее, иначе он теряет контраст.
  */
 :root {
-  --background: oklch(0.99 0.003 285);
-  --foreground: oklch(0.21 0.02 285);
+  --background: #f1f2ec;
+  --foreground: #101819;
 
-  --card: oklch(1 0 0);
+  --card: #fbfcf8;
   --card-foreground: var(--foreground);
 
-  --muted: oklch(0.96 0.006 285);
-  --muted-foreground: oklch(0.5 0.02 285);
+  --muted: #e3e7df;
+  --muted-foreground: #56635f;
 
-  --border: oklch(0.9 0.008 285);
+  --border: #c8d0c7;
 
-  --primary: oklch(0.55 0.2 292);
-  --primary-foreground: oklch(0.99 0.005 285);
+  --primary: #1d45e5;
+  --primary-foreground: #f7f8f1;
 
-  --accent: oklch(0.62 0.15 200);
+  --accent: #f4c453;
 }
 
 /*
- * Тёмная тема ближе к референсу: почти чёрный фон с фиолетовым подтоном
- * и яркий акцент. Цвета заданы в oklch — это пространство ровнее меняет
- * светлоту, поэтому акцент остаётся читаемым на тёмном фоне.
+ * Тёмная тема: глубокий сине-зелёный фон вместо нейтрального чёрного.
+ * Один и тот же янтарь работает в обеих темах; кобальт светлеет, чтобы
+ * сохранить контраст с фоном.
  */
 .dark {
-  --background: oklch(0.145 0.02 290);
-  --foreground: oklch(0.96 0.008 290);
+  --background: #0c1314;
+  --foreground: #edf0e7;
 
-  --card: oklch(0.19 0.025 290);
+  --card: #121c1d;
   --card-foreground: var(--foreground);
 
-  --muted: oklch(0.24 0.03 290);
-  --muted-foreground: oklch(0.72 0.02 290);
+  --muted: #1a2727;
+  --muted-foreground: #9baba4;
 
-  --border: oklch(0.3 0.03 290);
+  --border: #2c3d3b;
 
-  --primary: oklch(0.72 0.19 295);
-  --primary-foreground: oklch(0.145 0.02 290);
+  --primary: #86a4ff;
+  --primary-foreground: #0a1112;
 
-  --accent: oklch(0.78 0.14 200);
+  --accent: #f4c453;
 }
 
 /*
@@ -77,7 +80,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -236,6 +240,35 @@ html.page-ready .hero-reveal {
  */
 html:not(.js) [data-page-loader] {
   display: none;
+}
+
+/*
+ * Миллиметровка за первым экраном новой главной.
+ *
+ * Точки — единственный «фон» страницы: они отсылают к чертежу
+ * и исчезают по маске к краям, чтобы не спорить с текстом.
+ * Класс висит только на hero-секции, поэтому остальные страницы
+ * и секции остаются на чистой бумаге.
+ */
+.home-grid {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--foreground) 17%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 62% 38%,
+    #000 0%,
+    rgb(0 0 0 / 0.55) 42%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse at 62% 38%,
+    #000 0%,
+    rgb(0 0 0 / 0.55) 42%,
+    transparent 78%
+  );
 }
 
 /* Пользователь может запретить анимации в настройках системы. Уважаем это:
